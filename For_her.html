@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One More Lap, Odina</title>
+<meta name="claude:search" content="A scrolling one-page goodbye letter for a close friend named Odina, themed around Formula 1 racing and cats. Reads as three short chapters of handwritten-style text between checkered-flag dividers, ending in a small interactive two-question 'pit stop' quiz with a playful dodging button. Resembles a love letter crossed with a race recap.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    --bg:#0b0d12; --bg2:#13161e; --panel:#171b24;
+    --text:#f3efe3; --muted:#a9a6a0;
+    --accent:#e2434f; --gold:#e8b24c; --pink:#f0a7c2;
+    --line:#2a2f3b;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+    --bg:#0b0d12; --bg2:#13161e; --panel:#171b24;
+    --text:#f3efe3; --muted:#a9a6a0; --accent:#e2434f; --gold:#e8b24c; --pink:#f0a7c2; --line:#2a2f3b;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0b0d12; --bg2:#13161e; --panel:#171b24;
+    --text:#f3efe3; --muted:#a9a6a0; --accent:#e2434f; --gold:#e8b24c; --pink:#f0a7c2; --line:#2a2f3b;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px); scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Nunito',sans-serif; line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);}
+  h1,h2,.display{font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:.01em;}
+
+  section{
+    min-height:100vh; width:100%;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    padding:6rem 1.5rem; position:relative; text-align:center;
+  }
+
+  /* --- hero / chapter 1 --- */
+  .hero h1{font-size:clamp(2.1rem,6vw,3.6rem); max-width:16ch; margin:0 0 .4rem;}
+  .hero .sub{color:var(--muted); font-style:italic; font-size:1.05rem; max-width:40ch; margin-bottom:2.5rem;}
+  .telemetry{width:min(90vw,460px); height:70px;}
+  .telemetry path{fill:none; stroke:var(--accent); stroke-width:2.5; stroke-linecap:round;
+    stroke-dasharray:600; stroke-dashoffset:600; animation:draw 3.2s ease-in-out infinite;}
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  p.letter{max-width:46ch; font-size:1.15rem; margin:0 0 1.4rem;}
+  p.letter:last-of-type{margin-bottom:0;}
+
+  /* --- chapter dividers --- */
+  .divider{min-height:28vh; padding:2rem 1rem;}
+  .flag-strip{
+    width:min(70vw,360px); height:16px; border-radius:3px; overflow:hidden;
+    background-image:repeating-linear-gradient(45deg, var(--text) 0 12px, var(--bg2) 12px 24px);
+    background-size:200% 100%;
+    animation:slide 2.8s linear infinite;
+    opacity:.85;
+  }
+  @keyframes slide{ from{background-position:0 0;} to{background-position:-48px 0;} }
+  .divider span{display:block; margin-top:.9rem; color:var(--muted); font-style:italic; font-size:.95rem;}
+
+  /* --- chapter 2: cats --- */
+  .cats{position:relative;}
+  .paw-trail{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+  .paw{position:absolute; width:26px; opacity:.35; fill:var(--pink);}
+  .cat-badge{width:92px; height:92px; margin-bottom:1.6rem;}
+
+  /* --- pit stop / interactive --- */
+  .pit{background:var(--bg2);}
+  .pit h2{font-size:clamp(1.6rem,4.5vw,2.2rem); margin-bottom:2.4rem;}
+  .q-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:2rem 1.6rem; width:min(90vw,480px); margin-bottom:2rem; position:relative;
+  }
+  .q-card p.q{font-size:1.15rem; margin:0 0 1.6rem;}
+  .choices{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; min-height:56px;}
+  button.choice{
+    font-family:'Nunito',sans-serif; font-weight:600; font-size:1rem;
+    padding:.75rem 1.6rem; border-radius:999px; border:1.5px solid var(--accent);
+    background:transparent; color:var(--text); cursor:pointer;
+    transition:background .25s, transform .15s, left .18s ease-out, top .18s ease-out;
+  }
+  button.choice.yes:hover, button.choice.yes:focus-visible{background:var(--accent);}
+  button.choice.reveal-no{border-color:var(--gold);}
+  button.choice.reveal-no:hover, button.choice.reveal-no:focus-visible{background:var(--gold); color:#1a1200;}
+  #dodgeBtn{position:relative;}
+  #dodgeBtn.armed{position:absolute;}
+  .result{margin-top:1.3rem; font-size:1.05rem; color:var(--gold); min-height:1.4em; font-style:italic;}
+  .hint{color:var(--muted); font-size:.85rem; margin-top:.6rem;}
+
+  footer{padding:3rem 1rem 4rem; text-align:center; color:var(--muted); font-size:.9rem;}
+
+  @media (prefers-reduced-motion: reduce){
+    .telemetry path, .flag-strip{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <h1>Hey, Girlie.</h1>
+  <p class="sub">I know, it was meant to be "over" — but I don't want you carrying any of it as something to feel sorry for.</p>
+  <svg class="telemetry" viewBox="0 0 400 70" aria-hidden="true">
+    <path d="M0,35 L40,35 L55,10 L75,60 L95,20 L115,50 L135,35 L400,35"/>
+  </svg>
+  <p class="letter" style="margin-top:2.5rem;">Yesterday I didn't say much, because — well, you know me. I've never been great at putting feelings into words out loud.</p>
+  <p class="letter">So this is me saying them properly. Everything I wanted you to hear, before goodbye.</p>
+</section>
+
+<div class="divider">
+  <div class="flag-strip" aria-hidden="true"></div>
+  <span>end of chapter one</span>
+</div>
+
+<section class="cats">
+  <div class="paw-trail" aria-hidden="true" id="pawTrail"></div>
+  <svg class="cat-badge" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="55" r="30" fill="none" stroke="var(--pink)" stroke-width="2.5"/>
+    <path d="M28 35 L36 18 L44 33" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M56 33 L64 18 L72 35" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="40" cy="52" r="2.5" fill="var(--pink)"/>
+    <circle cx="60" cy="52" r="2.5" fill="var(--pink)"/>
+    <path d="M45 62 Q50 67 55 62" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <p class="letter">First thing: I love cats just as much as you do. That's not a small thing between us.</p>
+  <p class="letter">Jokes aside — what I actually wanted to say is that I know I won't forget you. Even if I tried to.</p>
+  <p class="letter">Talking to you is my favourite part of the day. Waiting for your replies is the exciting part.</p>
+</section>
+
+<div class="divider">
+  <div class="flag-strip" aria-hidden="true"></div>
+  <span>end of chapter two</span>
+</div>
+
+<section>
+  <p class="letter">And lastly — I know this might sound a little awkward, but I'll keep looking forward to meeting you again.</p>
+  <p class="letter" style="margin-top:1.4rem; color:var(--muted); font-style:italic;">Before this ends, two things I want to ask.</p>
+</section>
+
+<section class="pit">
+  <h2>Pit stop — two questions</h2>
+
+  <div class="q-card">
+    <p class="q">Will you promise to text me again?</p>
+    <div class="choices" id="q1choices">
+      <button class="choice yes" id="yesBtn1">Yes</button>
+      <button class="choice" id="dodgeBtn">No</button>
+    </div>
+    <p class="result" id="q1result"></p>
+    <p class="hint">(one of these buttons has other plans)</p>
+  </div>
+
+  <div class="q-card">
+    <p class="q">Did you know I like you?</p>
+    <div class="choices">
+      <button class="choice yes" id="yesBtn2">Yes</button>
+      <button class="choice reveal-no" id="noBtn2">No</button>
+    </div>
+    <p class="result" id="q2result"></p>
+  </div>
+</section>
+
+<footer>🏁 see you at the finish line, somewhere, sometime.</footer>
+
+<script>
+(function(){
+  // scatter paw prints
+  var trail = document.getElementById('pawTrail');
+  var pawPath = "M12 2c-1.7 0-3 1.6-3 3.4 0 1.9 1.3 3.4 3 3.4s3-1.5 3-3.4C15 3.6 13.7 2 12 2zM5.5 7c-1.4 0-2.5 1.3-2.5 2.9 0 1.6 1.1 2.9 2.5 2.9S8 11.5 8 9.9C8 8.3 6.9 7 5.5 7zm13 0c-1.4 0-2.5 1.3-2.5 2.9 0 1.6 1.1 2.9 2.5 2.9S21 11.5 21 9.9C21 8.3 19.9 7 18.5 7zM12 11.5c-3.3 0-7 2.6-7 6.2 0 2 1.6 3.3 3.6 3.3 1.3 0 1.9-.6 3.4-.6s2.1.6 3.4.6c2 0 3.6-1.3 3.6-3.3 0-3.6-3.7-6.2-7-6.2z";
+  var n = window.innerWidth < 640 ? 6 : 10;
+  for(var i=0;i<n;i++){
+    var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('class','paw');
+    s.style.left = (8 + Math.random()*84) + '%';
+    s.style.top = (6 + i*(88/n) + Math.random()*4) + '%';
+    s.style.transform = 'rotate(' + (Math.random()*60-30) + 'deg)';
+    var p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d', pawPath);
+    s.appendChild(p);
+    trail.appendChild(s);
+  }
+
+  // Q1: dodging "No" button
+  var card = document.getElementById('q1choices');
+  var dodge = document.getElementById('dodgeBtn');
+  var q1result = document.getElementById('q1result');
+  var armed = false;
+
+  function arm(){
+    if(armed) return;
+    armed = true;
+    var r = card.getBoundingClientRect();
+    card.style.minHeight = r.height + 'px';
+    dodge.classList.add('armed');
+    dodge.style.left = (dodge.offsetLeft) + 'px';
+    dodge.style.top = (dodge.offsetTop) + 'px';
+  }
+
+  function dodgeAway(clientX, clientY){
+    arm();
+    var cardRect = card.getBoundingClientRect();
+    var btnRect = dodge.getBoundingClientRect();
+    var bw = btnRect.width, bh = btnRect.height;
+    var maxLeft = cardRect.width - bw - 4;
+    var maxTop = cardRect.height - bh - 4;
+    var nx = Math.random() * Math.max(maxLeft,0);
+    var ny = Math.random() * Math.max(maxTop,0);
+    dodge.style.left = nx + 'px';
+    dodge.style.top = ny + 'px';
+  }
+
+  function nearBtn(x,y){
+    var r = dodge.getBoundingClientRect();
+    var cx = r.left + r.width/2, cy = r.top + r.height/2;
+    var dist = Math.hypot(x-cx, y-cy);
+    return dist < 90;
+  }
+
+  window.addEventListener('mousemove', function(e){
+    if(nearBtn(e.clientX, e.clientY)) dodgeAway();
+  });
+  window.addEventListener('touchstart', function(e){
+    var t = e.touches[0];
+    if(t && nearBtn(t.clientX, t.clientY)) dodgeAway();
+  }, {passive:true});
+  dodge.addEventListener('click', function(ev){ ev.preventDefault(); dodgeAway(); });
+
+  document.getElementById('yesBtn1').addEventListener('click', function(){
+    this.disabled = true;
+    q1result.textContent = "Pinky promise logged. I'll be here. 🏁";
+  });
+
+  // Q2
+  document.getElementById('yesBtn2').addEventListener('click', function(){
+    document.getElementById('q2result').textContent = "Good. That makes this a little easier to say out loud.";
+  });
+  document.getElementById('noBtn2').addEventListener('click', function(){
+    document.getElementById('q2result').textContent = "Well, now you do. Now you can do whatever you want with this.";
+  });
+})();
+</script>
+</body>
+</html>
